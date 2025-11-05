@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Força Diária – Apoio à Superação</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-top: 30px;
+      text-align: center;
+      color: #a0e9ff;
+    }
+
+    select, button {
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    select {
+      width: 100%;
+      max-width: 300px;
+    }
+
+    button {
+      background-color: #00a8cc;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #007a99;
+    }
+
+    .mensagem, .dica {
+      margin-top: 20px;
+      font-size: 18px;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .links {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .links a {
+      display: block;
+      color: #a0e9ff;
+      text-decoration: none;
+      margin: 5px 0;
+      transition: color 0.3s;
+    }
+
+    .links a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .dias-limpos {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-size: 18px;
+      color: #a0e9ff;
+      text-align: center;
+    }
+
+    .emergencia {
+      margin-top: 30px;
+      background: #e63946;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .emergencia:hover {
+      background: #d62828;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      font-size: 12px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <h1>💪 Força Diária</h1>
+  <p>Selecione o tipo de dependência que deseja superar:</p>
+
+  <select id="tipo">
+    <option value="">Selecione...</option>
+    <option value="Álcool">Álcool</option>
+    <option value="Maconha">Maconha</option>
+    <option value="Cocaína / Crack">Cocaína / Crack</option>
+    <option value="Nicotina">Nicotina</option>
+    <option value="Medicamentos controlados">Medicamentos controlados</option>
+  </select>
+
+  <button id="gerar">Força Agora 💪</button>
+
+  <div class="mensagem" id="mensagem"></div>
+  <div class="dica" id="dica"></div>
+
+  <div class="dias-limpos" id="dias-limpos">Dias limpos: 0</div>
+
+  <div class="links">
+    <h3>🌱 Sites de Ajuda:</h3>
+    <a href="https://cvv.org.br" target="_blank">CVV – Apoio Emocional (188)</a>
+    <a href="https://www.na.org.br" target="_blank">Narcóticos Anônimos</a>
+    <a href="https://www.aa.org.br" target="_blank">Alcoólicos Anônimos</a>
+    <a href="https://www.vittude.com" target="_blank">Terapia Online – Vittude</a>
+  </div>
+
+  <button class="emergencia" id="botao-emergencia">🚨 Emergência (CVV 188)</button>
+
+  <footer>
+    © 2025 Força Diária – Apoio à Superação da Dependência
+  </footer>
+
+  <script>
+    // --- Dados das mensagens e dicas ---
+    const mensagens = {
+      'Álcool': [
+        'Você é mais forte que a bebida.',
+        'Evite lugares e pessoas que incentivem o consumo.',
+        'Um dia limpo é uma vitória imensa.'
+      ],
+      'Maconha': [
+        'Clareza e foco vêm da mente livre.',
+        'A vontade passa, sua força fica.',
+        'Você está se tornando a sua melhor versão.'
+      ],
+      'Cocaína / Crack': [
+        'A urgência é momentânea, sua vida é eterna.',
+        'Respire fundo. Espere 10 minutos.',
+        'Você é capaz de vencer essa luta.'
+      ],
+      'Nicotina': [
+        'Respire fundo e lembre-se do motivo de parar.',
+        'A cada hora sem fumar, seu corpo agradece.',
+        'Você está quebrando o ciclo do vício.'
+      ],
+      'Medicamentos controlados': [
+        'Converse com seu médico, você não está sozinho.',
+        'Pequenos passos são grandes conquistas.',
+        'Seu corpo e sua mente merecem descanso real.'
+      ]
+    };
+
+    const dicas = {
+      'Álcool': [
+        'Tome água ou suco quando sentir vontade de beber.',
+        'Saia para caminhar e mude o foco.'
+      ],
+      'Maconha': [
+        'Evite gatilhos como músicas ou cheiros.',
+        'Mantenha-se ocupado com algo produtivo.'
+      ],
+      'Cocaína / Crack': [
+        'Ligue para alguém de confiança.',
+        'Ouça música calma e respire fundo.'
+      ],
+      'Nicotina': [
+        'Mastigue algo saudável quando sentir vontade.',
+        'Use técnicas de respiração consciente.'
+      ],
+      'Medicamentos controlados': [
+        'Siga sempre orientação médica.',
+        'Evite automedicação e procure ajuda.'
+      ]
+    };
+
+    // --- Função para gerar mensagem e dica ---
+    document.getElementById("gerar").addEventListener("click", () => {
+      const tipo = document.getElementById("tipo").value;
+      const mensagemEl = document.getElementById("mensagem");
+      const dicaEl = document.getElementById("dica");
+
+      if (!tipo) {
+        mensagemEl.textContent = "Por favor, selecione um tipo de dependência.";
+        dicaEl.textContent = "";
+        return;
+      }
+
+      const mensagensTipo = mensagens[tipo];
+      const dicasTipo = dicas[tipo];
+
+      const msg = mensagensTipo[Math.floor(Math.random() * mensagensTipo.length)];
+      const dica = dicasTipo[Math.floor(Math.random() * dicasTipo.length)];
+
+      mensagemEl.textContent = `"${msg}"`;
+      dicaEl.textContent = `💡 Dica: ${dica}`;
+    });
+
+    // --- Dias limpos (armazenamento local) ---
+    const diasEl = document.getElementById("dias-limpos");
+    const dataInicio = localStorage.getItem("dataInicio");
+
+    function atualizarDias() {
+      let inicio = dataInicio;
+      if (!inicio) {
+        inicio = new Date().toISOString();
+        localStorage.setItem("dataInicio", inicio);
+      }
+      const diff = Math.floor((new Date() - new Date(inicio)) / (1000 * 60 * 60 * 24));
+      diasEl.textContent = `Dias limpos: ${diff}`;
+    }
+    atualizarDias();
+
+    // Atualiza diariamente automaticamente
+    setInterval(atualizarDias, 60 * 60 * 1000);
+
+    // --- Notificações motivacionais ---
+    async function pedirPermissaoNotificacao() {
+      if ("Notification" in window) {
+        const perm = await Notification.requestPermission();
+        if (perm === "granted") {
+          enviarNotificacao();
+          setInterval(enviarNotificacao, 4 * 60 * 60 * 1000); // a cada 4 horas
+        }
+      }
+    }
+
+    function enviarNotificacao() {
+      const frases = [
+        "Você está indo muito bem, continue firme! 💪",
+        "A vontade passa. O orgulho de resistir fica.",
+        "Respire fundo. Um passo de cada vez.",
+        "Você é mais forte do que o vício. Continue acreditando."
+      ];
+      const frase = frases[Math.floor(Math.random() * frases.length)];
+      new Notification("Força Diária 💙", { body: frase, icon: "https://cdn-icons-png.flaticon.com/512/992/992700.png" });
+    }
+
+    pedirPermissaoNotificacao();
+
+    // --- Botão de emergência ---
+    document.getElementById("botao-emergencia").addEventListener("click", () => {
+      window.open("https://cvv.org.br/chat/", "_blank");
+      alert("Você pode ligar gratuitamente para o CVV no número 188 💙");
+    });
+  </script>
+</body>
+</html>
